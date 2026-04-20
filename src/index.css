@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-success: #10b981;
+  --color-error: #ef4444;
+}
+
+@layer base {
+  body {
+    @apply text-gray-900 dark:text-gray-100 bg-gray-50 dark:bg-gray-900 transition-colors duration-200;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded-full hover:bg-gray-400 dark:hover:bg-gray-500;
+}
+
+/* Animation for list items */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.task-enter {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Lamp & Spotlight Animations */
+@keyframes lampSwing {
+  0% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  100% { transform: rotate(-5deg); }
+}
+
+.lamp-container {
+  perspective: 1000px;
+  z-index: 50;
+}
+
+.lamp-head {
+  transform-origin: top center;
+  animation: lampSwing 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lamp-head:hover {
+  filter: drop-shadow(0 0 20px rgba(252, 211, 77, 0.4));
+  transform: scale(1.05);
+}
+
+.lamp-on .lamp-head {
+  filter: drop-shadow(0 0 30px rgba(252, 211, 77, 0.8));
+  transform: rotate(0deg) !important;
+  animation: none;
+}
+
+.spotlight {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140vw;
+  height: 140vh;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(252, 211, 77, 0.2) 0%,
+    rgba(252, 211, 77, 0.05) 25%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  clip-path: polygon(48% 0%, 52% 0%, 100% 100%, 0% 100%);
+}
+
+.lamp-on .spotlight {
+  opacity: 1;
+}
+
+.dashboard-reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.lamp-on .dashboard-reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.dark-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.lamp-switch {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lamp-switch:active {
+  transform: translateY(10px);
+}
+
+.lamp-on .lamp-switch {
+  transform: translateY(5px);
+}
